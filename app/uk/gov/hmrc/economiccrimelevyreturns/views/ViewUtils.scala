@@ -66,7 +66,16 @@ object ViewUtils {
     s"£${formatter.format(amount)}"
   }
 
+  def formatMoneyTwoDecimals(amount: Number): String = {
+    val formatter = NumberFormat.getNumberInstance(Locale.UK)
+    formatter.setMinimumFractionDigits(2)
+    formatter.setMaximumFractionDigits(2)
+    s"£${formatter.format(amount)}"
+  }
+
   def formatObligationPeriodYears(obligationDetails: ObligationDetails): String =
     s"${obligationDetails.inboundCorrespondenceFromDate.getYear.toString}-${obligationDetails.inboundCorrespondenceToDate.getYear.toString}"
 
+  def formatObligationPeriodYearsString(obligationDetails: ObligationDetails): String =
+    s"${obligationDetails.inboundCorrespondenceFromDate.getYear.toString} to ${obligationDetails.inboundCorrespondenceToDate.getYear.toString}"
 }

@@ -60,7 +60,7 @@ class AmountDueController @Inject() (
             obligationDetails.inboundCorrespondenceFromDate.getYear
           Ok(
             view(
-              ViewUtils.formatObligationPeriodYears(obligationDetails),
+              ViewUtils.formatObligationPeriodYearsString(obligationDetails),
               calculatedLiability,
               accountingDetails,
               mode,

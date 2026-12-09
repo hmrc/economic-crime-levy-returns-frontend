@@ -101,7 +101,7 @@
     if(calculatedLiability.calculatedBand == D && !calculatedLiability.amountDue.apportioned) {
         messages("amountDue.band.d.amount")
     } else {
-        ViewUtils.formatMoney(calculatedLiability.amountDue.amount)
+        ViewUtils.formatMoneyTwoDecimals(calculatedLiability.amountDue.amount)
     }
 }
 
@@ -189,22 +189,30 @@
                         Seq(
                             TableRow(content = Text(messages("band.A.label"))),
                             TableRow(content = aBandRange(aBand)),
-                            TableRow(content = Text(ViewUtils.formatMoney(aBand.amount)))
+                            TableRow(content = Text(ViewUtils.formatMoneyTwoDecimals(aBand.amount)))
                         ),
                         Seq(
                             TableRow(content = Text(messages("band.B.label"))),
                             TableRow(content = bBandRange(bBand)),
-                            TableRow(content = Text(ViewUtils.formatMoney(bBand.amount)))
+                            TableRow(content = Text(ViewUtils.formatMoneyTwoDecimals(bBand.amount)))
                         ),
                         Seq(
                             TableRow(content = Text(messages("band.C.label"))),
                             TableRow(content = cBandRange(cBand)),
-                            TableRow(content = Text(ViewUtils.formatMoney(cBand.amount)))
+                            TableRow(content = Text(ViewUtils.formatMoneyTwoDecimals(cBand.amount)))
                         ),
                         Seq(
                             TableRow(content = Text(messages("band.D.label"))),
                             TableRow(content = dBandRange(dBand)),
-                            TableRow(content = Text(messages("amountDue.band.d.amount")))
+                            TableRow(
+                                content = Text(
+                                    if(dBand.amount == BigDecimal(1000000)) {
+                                        messages("amountDue.band.d.amount")
+                                    } else {
+                                        ViewUtils.formatMoneyTwoDecimals(dBand.amount)
+                                    }
+                                )
+                            )
                         )
                     ),
                     head = Some(Seq(

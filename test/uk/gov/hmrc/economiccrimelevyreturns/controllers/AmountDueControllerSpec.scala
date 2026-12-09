@@ -98,7 +98,7 @@ class AmountDueControllerSpec extends SpecBase {
 
           status(result)          shouldBe OK
           contentAsString(result) shouldBe view(
-            ViewUtils.formatObligationPeriodYears(obligationDetails),
+            ViewUtils.formatObligationPeriodYearsString(obligationDetails),
             calculatedLiability,
             accountingDetails,
             mode,
