@@ -204,7 +204,15 @@
                         Seq(
                             TableRow(content = Text(messages("band.D.label"))),
                             TableRow(content = dBandRange(dBand)),
-                            TableRow(content = Text(messages("amountDue.band.d.amount")))
+                            TableRow(
+                                content = Text(
+                                    if(dBand.amount == BigDecimal(1000000)) {
+                                        messages("amountDue.band.d.amount")
+                                    } else {
+                                        ViewUtils.formatMoney(dBand.amount)
+                                    }
+                                )
+                            )
                         )
                     ),
                     head = Some(Seq(
