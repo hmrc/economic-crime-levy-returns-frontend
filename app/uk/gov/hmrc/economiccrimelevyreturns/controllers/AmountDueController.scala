@@ -56,16 +56,13 @@ class AmountDueController @Inject() (
 
       (request.eclReturn.obligationDetails, request.eclReturn.calculatedLiability) match {
         case (Some(obligationDetails), Some(calculatedLiability)) =>
-          val year =
-            obligationDetails.inboundCorrespondenceFromDate.getYear
           Ok(
             view(
               ViewUtils.formatObligationPeriodYears(obligationDetails),
               calculatedLiability,
               accountingDetails,
               mode,
-              request.startAmendUrl,
-              year >= 2026
+              request.startAmendUrl
             )
           )
         case _                                                    => Redirect(routes.NotableErrorController.answersAreInvalid())
