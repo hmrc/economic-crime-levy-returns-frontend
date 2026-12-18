@@ -22,6 +22,11 @@ lazy val root = (project in file("."))
       "uk.gov.hmrc.economiccrimelevyreturns.models._",
       "uk.gov.hmrc.play.bootstrap.binders.RedirectUrl"
     ),
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler")
+    ),
     TwirlKeys.templateImports ++= Seq(
       "play.twirl.api.HtmlFormat",
       "play.twirl.api.HtmlFormat._",
