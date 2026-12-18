@@ -144,6 +144,7 @@
             </ul>
         } else {
             <p class="govuk-body">@messages("amountDue.howWeWorkedThisOut.p1")</p>
+
             <ul class="govuk-list govuk-list--bullet">
                 <li>@messages("amountDue.howWeWorkedThisOut.b1")</li>
                 <li>@messages("amountDue.howWeWorkedThisOut.b2")</li>
@@ -203,7 +204,15 @@
                         Seq(
                             TableRow(content = Text(messages("band.D.label"))),
                             TableRow(content = dBandRange(dBand)),
-                            TableRow(content = Text(messages("amountDue.band.d.amount")))
+                            TableRow(
+                                content = Text(
+                                    if(dBand.amount == BigDecimal(1000000)) {
+                                        messages("amountDue.band.d.amount")
+                                    } else {
+                                        ViewUtils.formatMoney(dBand.amount)
+                                    }
+                                )
+                            )
                         )
                     ),
                     head = Some(Seq(
