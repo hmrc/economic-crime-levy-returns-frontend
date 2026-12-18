@@ -22,6 +22,19 @@ lazy val root = (project in file("."))
       "uk.gov.hmrc.economiccrimelevyreturns.models._",
       "uk.gov.hmrc.play.bootstrap.binders.RedirectUrl"
     ),
+    dependencyOverrides ++= Seq(
+      "com.rabbitmq" % "amqp-client" % "5.38.0",
+      "com.google.guava" % "guava" % "33.8.0-jre",
+
+      "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % "2.23.0",
+      "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.0",
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.0",
+
+      "ch.qos.logback" % "logback-core" % "1.5.38",
+      "ch.qos.logback" % "logback-classic" % "1.5.38",
+
+      "at.yawk.lz4" % "lz4-java" % "1.12.1"
+    ),
     TwirlKeys.templateImports ++= Seq(
       "play.twirl.api.HtmlFormat",
       "play.twirl.api.HtmlFormat._",
